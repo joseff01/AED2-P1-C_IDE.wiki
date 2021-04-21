@@ -1,0 +1,3 @@
+## Proyecto 1 AED 2 - C!
+***
+Para este proyecto, el problema propuesto fue la creacion de un ambiente de programación para el pseudo lenguaje C!. Este IDE permitiria la edicion y ejeucion de codigo en el lenguaje indicado, tendria un log para mostrar los errores encontrados durante la ejecucion y un manejador de memoria que permitiera visualizar el comportamiento de la RAM y sus diferentes caracteristicas. El lenguaje soportaria los tipos de int, long, char, float, double, struct y reference (similar a un puntero) y se usaria un servidor para el manejo de la memoria, de tal manera que este a carga de reservar y liberar memoria.
