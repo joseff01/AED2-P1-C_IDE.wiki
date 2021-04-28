@@ -210,6 +210,7 @@ En este abstracto del algoritmo se puede apreciar uno de las verificaciones real
 
 El algoritmo GetVariableValue es el encargado de devolver el valor guardado en alguna variable de la memoria, para que este sea devuelto y usado, ya sea por el servidor de memoria o para que sea enviado al servidor. Este es usado principalmente en el algoritmo CheckNumericalExpressionOf al tener este que realizar múltiples operaciones con las variables dadas, se las cuales se ocupa saber el valor guardado en ellos.
 
+***
 ```C++
 
     if(nameToOffsetMap.count(variableName) > 0){
