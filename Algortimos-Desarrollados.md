@@ -248,3 +248,21 @@ El algoritmo GetVariableValue es el encargado de devolver el valor guardado en a
 En este abstracto se puede observar como primero el algoritmo revisa si la variable está en el mapa para verificar que es válido, para luego obtener el address de esta variable y obtener el valor, el cual va a depender del tipo que se le introduzca.
 
 # CheckNumericalExpressionOf
+Este algoritmo se encarga de recibir las diferentes operaciones enviadas por el cliente y obtener el resultado, tomando en cuenta el valor de las variables en memoria. Esto se hace dividiendo la expresión recibida por los operadores “+”, ”-”, ”*” y ”/”, en ese orden. De esa manera, una vez divida la expresión, se pude verificar los valores de las variables utilizando el algoritmo de getVariableValue y realizar las operaciones.
+
+***
+```C+++
+if(qExpression.contains("+")){
+           QStringList split = qExpression.split("+");
+           double value = 0;
+           for(QString element : split){
+               value += checkNumericalValueOfExpression(element.toStdString());
+           } return value;
+        } else if(qExpression.contains("-")){
+           if(qExpression.contains("--")){
+               qExpression.replace(QString("--"),QString("+"));
+               return checkNumericalValueOfExpression(qExpression.toStdString());
+           }
+``` 
+
+El código anterior muestra el proceso realizado para las suma y la resta. 
