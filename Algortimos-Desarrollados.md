@@ -165,6 +165,47 @@ if(referenceFlag == "true1"){
 
 # AnalizeBuffer
 
+Este es el principal algoritmo del servidor de memoria y se encarga de analizar el mensaje en formato json que el cliente c! le entregó y realizar la operación que este le indique, así como responder con otro json que le devuelva los valores de interés para que el cliente ejecute su función. Este está compuesto de muchas verificaciones seguidas de distintos flags, condiciones y palabras clave para que se detecte si lo que el cliente desea es declarar y/o asignar una función, asignar un valor a una variable ya declarada, declarar una referencia, un nuevo struct y sus atributos, o si quiere que el servidor se cierre o reinicie.
+
+***
+```C++
+        }else if (jsonBuffer["type"] == "int"){
+            if(nameToOffsetMap.count(jsonBuffer["name"]) > 0){
+                string invalidName = jsonBuffer["name"];
+                string storageError ="ERROR   " + invalidName + " has already been declared.";
+                cout << storageError << endl;
+                memset(buffer,0,255);
+                strncpy(buffer, storageError.c_str(),255);
+                int n = write(newsockfd,buffer,strlen(buffer));
+                if (n < 0){
+                    error("ERROR writing to socket");
+                }
+                resetMemory();
+                return;
+            }
+            char* modifiedVoidPointer = (char*)  startAdress + mainOffset;
+            int* placementAdress = (int*) modifiedVoidPointer;
+            if(declarationFlag == false){
+                string variableValue = jsonBuffer["value"];
+                try {
+                    long double ld;
+                    if (variableValue.back() == 'f'){
+                        variableValue.pop_back();
+                        if ((std::istringstream(variableValue) >> ld >> std::ws).eof()){
+                            *placementAdress = stoi(variableValue);
+                        }else{
+                            throw variableValue;
+                        }
+                    }else if ((std::istringstream(variableValue) >> ld >> std::ws).eof()){
+                        *placementAdress = stoi(variableValue);
+                    }else{
+                        double valueOfExpression = checkNumericalValueOfExpression(variableValue);
+                        int intToStore = valueOfExpression;
+                        *placementAdress = intToStore;
+                    }
+```
+
+
 # GetVariableValue
 
 # CheckNumericalExpressionOf
