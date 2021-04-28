@@ -129,8 +129,39 @@ if(containsWhile!="Null"){
             }
         }
 ```
-El codigo que se muestra es el que se utiliza para controlar los ciclos while. 
+El codigo que se muestra es el que se utiliza para controlar los ciclos while, revisando flags para ver si se inicia el proceso, guardando intrucciones desde que se inica el scope y añadiendo las intrucciones a mainList una vez que se acaba el scope. 
 # ReadBuffer
+Este es el algoritmo que permite al cliente recibir y procesar la informacion proveniente del servidor. Este lee la informacion del socket y la convierte en un objeto json, el cual permite determinar si lo recibido es un error que se debe mostrar en Log, nuevas variables que se deben añadir al Ram View o incluso el valor de un cout() que se debe imprimir en la terminal. 
+
+***
+```C++
+ if (buffer[0] == '{'){
+        ui->applicationLogTextEdit->append("WARN    parsing message from the server");
+        json jsonBuffer = json::parse(buffer);
+        std::cout << jsonBuffer<<endl;
+        string referenceFlag = jsonBuffer["referenceFlag"];
+```
+La seccion del codigo mostrada anteriormente es la funcionalidad del algoritmo para obtener la informacion del socket y guardarlo en un objeto json. Una vez hecho esto, se utiliza lo obtenido del json para modificar el RamViez, como se muestra en en el siguiente ejemplo.
+***
+```C++
+if(referenceFlag == "true1"){
+            vector<string> names = jsonBuffer["value"];
+            vector<string> addresses = jsonBuffer["adress"];
+            vector<string> references = jsonBuffer["referenceCounter"];
+
+            int i;
+            for(i=0;i<names.size();i++){
+                QString variableName = QString::fromStdString(names[i]);
+                QString variableAddresses = QString::fromStdString(addresses[i]);
+                QString variableReference = QString::fromStdString(references[i]);
+                ui->nameTextEdit->append(variableName);
+                ui->memoryTextEdit->append(variableAddresses);
+                ui->valueTextEdit->append("NULL");
+                ui->referenceTextEdit->append(variableReference);
+            }
+            alignText();
+        }
+``` 
 
 # AnalizeBuffer
 
