@@ -141,7 +141,7 @@ Este es el algoritmo que permite al cliente recibir y procesar la informacion pr
         std::cout << jsonBuffer<<endl;
         string referenceFlag = jsonBuffer["referenceFlag"];
 ```
-La seccion del codigo mostrada anteriormente es la funcionalidad del algoritmo para obtener la informacion del socket y guardarlo en un objeto json. Una vez hecho esto, se utiliza lo obtenido del json para modificar el RamViez, como se muestra en en el siguiente ejemplo.
+La seccion del codigo mostrada anteriormente es la funcionalidad del algoritmo para obtener la informacion del socket y guardarlo en un objeto json. Una vez hecho esto, se utiliza lo obtenido del json para modificar el RamVieW, como se muestra en en el siguiente ejemplo.
 ***
 ```C++
 if(referenceFlag == "true1"){
