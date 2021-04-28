@@ -251,7 +251,7 @@ En este abstracto se puede observar como primero el algoritmo revisa si la varia
 Este algoritmo se encarga de recibir las diferentes operaciones enviadas por el cliente y obtener el resultado, tomando en cuenta el valor de las variables en memoria. Esto se hace dividiendo la expresión recibida por los operadores “+”, ”-”, ”*” y ”/”, en ese orden. De esa manera, una vez divida la expresión, se pude verificar los valores de las variables utilizando el algoritmo de getVariableValue y realizar las operaciones.
 
 ***
-```C+++
+```C++
 if(qExpression.contains("+")){
            QStringList split = qExpression.split("+");
            double value = 0;
