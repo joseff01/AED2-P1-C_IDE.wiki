@@ -76,7 +76,60 @@ if (text.contains("while")){
 ```
 ***
 # Next
+Este metodo del MainWindow se encarga de enviar las listas creadas en IndentifyStart al servidor para que este pueda modificar la memoria acordemente. Además de esto, este algoritmo se encarga analizar el numero de scopes guardado en las listas para poder llevar a cabo los ciclos while y las condiciones if/else. Estos se encargan de enviar las condiciones en estos procesos al servidor, y añadir o quitar lineas a la lista mainList (encargada de guardar cada una de las instrucciones del codigo) dependiendo de la respuesta recibida. 
 
+***
+```C++
+if(containsWhile!="Null"){
+            string booleanWhile = ifAndElse(containsWhile, true);
+            if(booleanWhile =="true"){
+                whileNum = whileNum +1;
+                std::cout << "Num +1 " << std::endl;
+            }else{
+                QStringList currentPackage = this->getMainList().front();
+                QString currentEndScope = currentPackage.at(5);
+                QString currentScope = currentPackage.at(3);
+
+                while(currentEndScope != "true" && currentScope != package.at(3)){
+                    std::list<QStringList> tempList = this->getMainList();
+                    tempList.pop_front();
+                    this->setMainList(tempList);
+                    currentPackage = this->getMainList().front();
+                    currentScope = currentPackage.at(5);
+                    currentScope = currentPackage.at(3);
+                } return;
+            }
+        } if(whileNum > -1){
+            std::vector<std::vector<QStringList>> whileVector = this->getWhileVector();
+            int whileVectorSize = whileVector.size();
+            if(whileVectorSize-1 < whileNum){
+
+                std::vector<QStringList> element;
+                whileVector.push_back(element);
+            }
+            whileVectorSize = whileVector.size();
+            for(int i = 0; i < whileVectorSize; i++){
+                whileVector[i].push_back(package);
+
+            } this->setWhileVector(whileVector);
+            if(package.at(5) == "true"){
+
+                std::list<QStringList> newMainList = this->getMainList();;
+                std::vector<QStringList> element = this->getWhileVector()[whileNum];
+
+                int elementSize = element.size();
+                for(int i = 0;i < elementSize; i++){
+                    newMainList.push_back(element[i]);
+                } this->setMainList(newMainList);
+
+                std::vector<std::vector<QStringList>> whileVector = this->getWhileVector();
+                whileVector[whileNum].clear();
+                this->setWhileVector(whileVector);
+                whileNum -=1 ;
+            }
+        }
+```
+El codigo que se muestra es el que se utiliza para controlar los ciclos while. 
 # ReadBuffer
 
 # AnalizeBuffer
