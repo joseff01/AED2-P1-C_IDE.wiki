@@ -204,8 +204,46 @@ Este es el principal algoritmo del servidor de memoria y se encarga de analizar 
                         *placementAdress = intToStore;
                     }
 ```
-
+En este abstracto del algoritmo se puede apreciar uno de las verificaciones realizadas, donde se verifica el tipo de variable int que se quiere declarar, donde se observa como primero revisa si la variable ya esta presente en uno de los mapas, para así saber si ya hay una variable con ese nombre, donde se mandaría un mensaje de error al cliente para que se aborte la ejecución del programa. Luego de esto se puede notar como se obtiene el puntero a la dirección de memoria disponible de la memoria, sumándole al valor del puntero al principio de la memoria (startAdress) el valor del offset actual al espacio de memoria vacío. Luego de esto se hace una verificación de declarationFlag para verificar si se esta asignando un valor o si se está declarando. Seguido de esto se hace una verificación del valor al cual se le está asignando a la variable, para ver si es un número puro, un float, o si es una expresión matemática más complicada para que el algoritmo checkNumericalValueOfExpression() lo abtenga para asignarlo en la memoria.
 
 # GetVariableValue
+
+El algoritmo GetVariableValue es el encargado de devolver el valor guardado en alguna variable de la memoria, para que este sea devuelto y usado, ya sea por el servidor de memoria o para que sea enviado al servidor. Este es usado principalmente en el algoritmo CheckNumericalExpressionOf al tener este que realizar múltiples operaciones con las variables dadas, se las cuales se ocupa saber el valor guardado en ellos.
+
+```C++
+
+    if(nameToOffsetMap.count(variableName) > 0){
+        int variableOffset = nameToOffsetMap[variableName];
+        string variableType = nameToTypeMap[variableName];
+        char* variableAdress = (char*) startAdress;
+        variableAdress = variableAdress + variableOffset;
+        if (variableType == "int"){
+            int* correctVariableAdress = (int*) variableAdress;
+            int variableValue = *correctVariableAdress;
+            return to_string(variableValue);
+        } else if (variableType == "float"){
+            float* correctVariableAdress = (float*) variableAdress;
+            float variableValue = *correctVariableAdress;
+            return to_string(variableValue);
+        } else if (variableType == "double"){
+            double* correctVariableAdress = (double*) variableAdress;
+            double variableValue = *correctVariableAdress;
+            stringstream ss;
+            ss << setprecision(15) << variableValue;
+            string variableValueDouble;
+            ss >> variableValueDouble;
+            return variableValueDouble;
+        } else if (variableType == "long"){
+            long* correctVariableAdress = (long*) variableAdress;
+            long variableValue = *correctVariableAdress;
+            return to_string(variableValue);
+        } else if (variableType == "char"){
+            char variableValue = *variableAdress;
+            string s;
+            s += variableValue;
+            return s;
+        } 
+```
+En este abstracto se puede observar como primero el algoritmo revisa si la variable está en el mapa para verificar que es válido, para luego obtener el address de esta variable y obtener el valor, el cual va a depender del tipo que se le introduzca.
 
 # CheckNumericalExpressionOf
